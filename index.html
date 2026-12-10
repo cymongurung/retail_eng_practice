@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-9">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Retail Practice</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem; }
+        #display-box { padding: 1rem; background: #f4f4f4; border-radius: 4px; min-height: 50px; margin-bottom: 1rem; }
+        input[type="text"] { width: 70%; padding: 0.5rem; }
+        button { padding: 0.5rem 1rem; cursor: pointer; }
+        #status { font-size: 0.8rem; color: green; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="display-box">Enter your focus word below to begin.</div>
+    
+    <input type="text" id="focus-input" placeholder="e.g. Silk, Artisanal, Investment...">
+    <button id="generate-btn">Generate Scenario</button>
+    <button id="copy-btn">Copy Phrase</button>
+    <div id="status"></div>
+
+    <script>
+        const scenarios = [
+            { query: "silk", response: "You might highlight the drape and breathability: 'Notice the fluid drape of the pure mulberry silk; it offers effortless elegance with exceptional comfort.'" },
+            { query: "artisanal", response: "Focus on craftsmanship: 'Each piece requires over forty hours of hand-finishing by master artisans, making it entirely unique.'" },
+            { query: "investment", response: "Frame the value proposition: 'Rather than a seasonal purchase, consider this an enduring investment piece designed to maintain its caliber for years.'" }
+        ];
+
+        document.getElementById('generate-btn').addEventListener('click', () => {
+            const word = document.getElementById('focus-input').value.trim().toLowerCase();
+            const display = document.getElementById('display-box');
+            const status = document.getElementById('status');
+            
+            const match = scenarios.find(s => s.query === word);
+            
+            if (match) {
+                display.innerText = match.response;
+            } else {
+                display.innerText = "Try incorporating your word to describe the material's longevity or exclusivity.";
+            }
+            status.innerText = '';
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', async () => {
+            const display = document.getElementById('display-box');
+            const status = document.getElementById('status');
+            try {
+                await navigator.clipboard.writeText(display.innerText);
+                status.innerText = 'Copied to clipboard!';
+            } catch (err) {
+                status.innerText = 'Failed to copy.';
+            }
+        });
+    </script>
+</body>
+</html>
